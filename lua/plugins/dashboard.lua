@@ -33,7 +33,7 @@ return {
               { icon = my_icons.new_file .. " ", key = "n", desc = "New File", action = ":enew" },
               { icon = my_icons.find_file .. " ", key = "f", desc = "Find File", action = "<leader>ff" },
               { icon = my_icons.find_text .. " ", key = "/", desc = "Find Pattern", action = "<leader>f/" },
-              { icon = my_icons.git .. " ", key = "g", desc = "Lazygit", action = "<leader>gg" },
+              { icon = my_icons.git .. " ", key = "g", desc = "Live Diff", action = "<leader>gd" },
               { icon = my_icons.lazy .. " ", key = "l", desc = "Lazy", action = "<leader>l" },
               { icon = my_icons.quit .. " ", key = "q", desc = "Quit", action = "<leader>q" },
             },

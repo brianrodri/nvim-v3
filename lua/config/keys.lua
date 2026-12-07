@@ -11,14 +11,18 @@ function M.setup_plugin_keymaps()
   local oil = require("oil")
   local refactoring = require("refactoring")
   local refactoring_debug = require("refactoring.debug")
-  local snacks_lazygit = require("snacks.lazygit")
   local snacks_picker = require("snacks.picker")
   local todo_comments = require("todo-comments")
   local which_key = require("which-key")
 
   which_key.add({
     { "<leader>g", group = "git", icon = { icon = my_icons.git, color = "orange" } },
-    { "<leader>gg", function() snacks_lazygit() end, desc = "Lazygit" },
+    { "<leader>gg", ":Git ", desc = "Git Command" },
+    { "<leader>gd", ":CodeDiff<cr>", desc = "Live Diff" },
+    { "<leader>gD", ":Git difftool -y ", desc = "Diff Against Ref" },
+    { "<leader>gb", ":Git blame<cr>", desc = "Blame" },
+    { "<leader>gl", ":0Gclog<cr>", desc = "File History" },
+    { "<leader>gL", ":Gclog<cr>", desc = "Repo History" },
 
     { "<leader>gr", group = "review" },
     { "<leader>grr", ":RemarkComment<cr>", desc = "Comment", mode = { "n", "x" } },
