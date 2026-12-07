@@ -17,4 +17,9 @@ return {
       end,
     },
   },
+
+  {
+    "smnatale/remark.nvim",
+    opts = {},
+  },
 }
