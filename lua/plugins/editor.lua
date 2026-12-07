@@ -45,12 +45,16 @@ return {
               { "<leader>rs", function() require("refactoring").select_refactor() end, desc = "Select Refactor" },
               {
                 expr = true,
-                { "<leader>ri", function() require("refactoring").inline_var() end, desc = "Inline Variable" },
-                { "<leader>rx", function() require("refactoring").extract_var() end, desc = "Extract Variable" },
-                { "<leader>rf", function() require("refactoring").extract_func() end, desc = "Extract Function" },
+                { "<leader>ri", function() return require("refactoring").inline_var() end, desc = "Inline Variable" },
+                { "<leader>rx", function() return require("refactoring").extract_var() end, desc = "Extract Variable" },
+                {
+                  "<leader>rf",
+                  function() return require("refactoring").extract_func() end,
+                  desc = "Extract Function",
+                },
                 {
                   "<leader>rF",
-                  function() require("refactoring").extract_func_to_file() end,
+                  function() return require("refactoring").extract_func_to_file() end,
                   desc = "Extract Function To File",
                 },
               },
