@@ -1,12 +1,17 @@
 return {
   {
     "neovim/nvim-lspconfig",
-    opts = { ["ruby_lsp"] = true },
-  },
-
-  {
-    "mfussenegger/nvim-lint",
-    opts = { ruby = { "rubocop" } },
+    opts = {
+      ["ruby_lsp"] = true,
+      sorbet = {
+        cmd = { "bundle", "exec", "srb", "typecheck", "--lsp", "@sorbet/lsp-config" },
+        -- Only attach in projects that ship editor flags for Sorbet; elsewhere `srb` would fail to start.
+        root_dir = function(bufnr, on_dir)
+          local root = vim.fs.root(bufnr, "Gemfile")
+          if root and vim.uv.fs_stat(root .. "/sorbet/lsp-config") then on_dir(root) end
+        end,
+      },
+    },
   },
 
   {
