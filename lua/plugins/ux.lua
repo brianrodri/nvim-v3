@@ -38,6 +38,20 @@ return {
       "MunifTanjim/nui.nvim",
       "nvim-mini/mini.notify",
       {
+        "folke/which-key.nvim",
+        opts_extend = { "spec" },
+        opts = {
+          spec = {
+            { "<leader>n", group = "noice", icon = { icon = require("my.icons").noice .. " ", color = "red" } },
+            { "<leader>nl", function() require("noice").cmd("last") end, desc = "Last Message" },
+            { "<leader>nh", function() require("noice").cmd("history") end, desc = "Message History" },
+            { "<leader>na", function() require("noice").cmd("all") end, desc = "All Messages" },
+            { "<leader>nd", function() require("noice").cmd("dismiss") end, desc = "Dismiss All" },
+            { "<leader>n/", function() require("noice").cmd("pick") end, desc = "Search Messages" },
+          },
+        },
+      },
+      {
         "nvim-treesitter/nvim-treesitter",
         opts = { auto_install = { "regex", "bash" } },
         opts_extend = { "auto_install" },

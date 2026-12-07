@@ -9,6 +9,20 @@ return {
       "nvim-treesitter/nvim-treesitter",
       "ravitemer/codecompanion-history.nvim",
       "lalitmee/codecompanion-spinners.nvim",
+      {
+        "folke/which-key.nvim",
+        opts_extend = { "spec" },
+        opts = {
+          spec = {
+            { "<leader>a", group = "ai" },
+            { "<leader>aa", ":CodeCompanionChat Toggle<cr>", desc = "Toggle Chat" },
+            { "<leader>ap", ":CodeCompanionActions<cr>", desc = "Action Palette", mode = { "n", "x" } },
+            { "<leader>ai", ":CodeCompanion ", desc = "Inline Prompt", mode = { "n", "x" } },
+            { "<leader>ac", ":CodeCompanionChat Add<cr>", desc = "Add To Chat", mode = "x" },
+            { "<leader>ah", ":CodeCompanionHistory<cr>", desc = "Chat History" },
+          },
+        },
+      },
     },
     opts = {
       interactions = {
