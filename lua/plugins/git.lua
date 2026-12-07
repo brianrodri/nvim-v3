@@ -38,6 +38,19 @@ local function add_gitsigns_keymaps(bufnr)
     { "<leader>gha", function() gitsigns.stage_hunk() end, desc = "Stage Hunk" },
     { "<leader>ghA", function() gitsigns.stage_buffer() end, desc = "Stage Buffer" },
     { "<leader>ghd", function() gitsigns.reset_hunk() end, desc = "Reset Hunk" },
+    {
+      mode = "x",
+      {
+        "<leader>gha",
+        function() gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") }) end,
+        desc = "Stage Lines",
+      },
+      {
+        "<leader>ghd",
+        function() gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") }) end,
+        desc = "Reset Lines",
+      },
+    },
     { "<leader>ghD", function() gitsigns.reset_buffer() end, desc = "Reset Buffer" },
     { "<leader>ghv", function() gitsigns.preview_hunk_inline() end, desc = "Preview Hunk (Inline)" },
     { "<leader>ghV", function() gitsigns.preview_hunk() end, desc = "Preview Hunk" },

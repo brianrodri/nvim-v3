@@ -14,8 +14,9 @@ function M.setup_plugin_keymaps()
     { "<leader>gg", ":Git ", desc = "Git Command" },
     { "<leader>gd", ":CodeDiff<cr>", desc = "Live Diff" },
     { "<leader>gD", ":Git difftool -y ", desc = "Diff Against Ref" },
-    { "<leader>gb", ":Git blame<cr>", desc = "Blame" },
+    { "<leader>gb", ":Git blame<cr>", desc = "Blame", mode = { "n", "x" } },
     { "<leader>gl", ":0Gclog<cr>", desc = "File History" },
+    { "<leader>gl", ":Gclog<cr>", desc = "Selection History", mode = "x" },
     { "<leader>gL", ":Gclog<cr>", desc = "Repo History" },
 
     { "<leader>l", ":Lazy<CR>", desc = "Lazy", icon = { icon = my_icons.lazy, color = "blue" } },
@@ -63,7 +64,7 @@ function M.setup_plugin_keymaps()
     { "<leader>f:", function() snacks_picker.commands() end, desc = "Find Command" },
     { "<leader>f.", function() snacks_picker.resume() end, desc = "Resume Finding" },
     { "<leader>f/", function() snacks_picker.grep() end, desc = "Find Pattern" },
-    { "<leader>f*", function() snacks_picker.grep_word() end, desc = "Find Word Under Cursor" },
+    { "<leader>f*", function() snacks_picker.grep_word() end, desc = "Find Word Under Cursor", mode = { "n", "x" } },
     { "<leader>fb", function() snacks_picker.buffers() end, desc = "Find Buffers" },
     { "<leader>fc", function() snacks_picker.lazy() end, desc = "Find Lazy Config" },
     {
