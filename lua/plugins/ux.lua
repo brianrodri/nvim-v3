@@ -42,7 +42,7 @@ return {
         opts_extend = { "spec" },
         opts = {
           spec = {
-            { "<leader>n", group = "noice", icon = { icon = require("my.icons").noice .. " ", color = "red" } },
+            { "<leader>n", group = "notice", icon = { icon = require("my.icons").noice .. " ", color = "red" } },
             { "<leader>nl", function() require("noice").cmd("last") end, desc = "Last Message" },
             { "<leader>nh", function() require("noice").cmd("history") end, desc = "Message History" },
             { "<leader>na", function() require("noice").cmd("all") end, desc = "All Messages" },
