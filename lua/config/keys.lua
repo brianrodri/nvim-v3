@@ -27,6 +27,14 @@ function M.setup_plugin_keymaps()
     -- Make visual-mode `p` behave like builtin `P`: put without clobbering the register (:h v_P).
     { "p", "P", mode = "x" },
 
+    {
+      mode = { "n", "x" },
+      { "<leader>y", '"+y', desc = "Yank To Clipboard" },
+      { "<leader>Y", '"+Y', desc = "Yank Line To Clipboard" },
+      { "<leader>p", '"+p', desc = "Put From Clipboard" },
+      { "<leader>P", '"+P', desc = "Put From Clipboard Before" },
+    },
+
     { "-", oil.open, desc = "File Explorer (buffer)" },
     { "<esc>", ":nohlsearch<cr>", hidden = true },
 
@@ -229,6 +237,14 @@ function M.setup_toggle_keymaps()
       get = function() return require("my.pr_base").enabled end,
     })
     :map("<leader>op")
+  snacks_toggle
+    .new({
+      id = "copilot",
+      name = "Copilot Suggestions",
+      set = function(state) require("copilot.command")[state and "enable" or "disable"]() end,
+      get = function() return not require("copilot.client").is_disabled() end,
+    })
+    :map("<leader>oi")
 end
 
 function M.on_grug_far_attach(buffer)

@@ -2,6 +2,17 @@ local FRAC_1_PHI = 2.0 / (1.0 + math.sqrt(5.0))
 
 return {
   {
+    "zbirenbaum/copilot.lua",
+    cmd = "Copilot",
+    event = "InsertEnter",
+    opts = {
+      panel = { enabled = false },
+      -- Without `trigger_on_accept = false`, <Tab> with no suggestion requests one instead of inserting a tab.
+      suggestion = { auto_trigger = true, trigger_on_accept = false, keymap = { accept = "<Tab>" } },
+    },
+  },
+
+  {
     "olimorris/codecompanion.nvim",
     cmd = { "CodeCompanion", "CodeCompanionActions", "CodeCompanionChat", "CodeCompanionHistory" },
     dependencies = {
